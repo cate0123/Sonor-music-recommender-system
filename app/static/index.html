@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonar · Music Recommender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Sonar home"><span class="pulse"></span>Sonar</a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search a song, artist, album or genre…" autocomplete="off" aria-label="Search tracks">
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <section id="discover">
+    <div class="hero">
+      <h1>Pick a song.<br><em>Find what sounds like it.</em></h1>
+      <p>Choose any track and three recommenders — metadata similarity, learned neural embeddings and popularity — suggest what to hear next.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by genre"></div>
+    <div class="shelf-head">
+      <h2 id="shelfTitle">Popular right now</h2>
+      <button class="ghost" id="shuffle">Shuffle picks</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No tracks match. Try fewer words or another genre.</p>
+  </section>
+
+  <section id="detail" hidden>
+    <nav class="trail" id="trail" aria-label="Listening trail"></nav>
+    <div class="seed" id="seed"></div>
+    <div class="controls">
+      <div class="seg" id="methods" role="tablist" aria-label="Recommendation method"></div>
+      <label class="k">Results <input type="range" id="k" min="5" max="25" value="10"><output id="kv">10</output></label>
+    </div>
+    <p class="method-note" id="note"></p>
+    <ol class="recs" id="recs"></ol>
+  </section>
+</main>
+
+<footer>Data: 6k Spotify tracks · Recommenders from <code>src/CF.py</code> and <code>src/deep_model.py</code></footer>
+<script src="app.js"></script>
+</body>
+</html>
